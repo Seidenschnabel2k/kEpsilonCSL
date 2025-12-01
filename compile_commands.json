@@ -1,0 +1,41 @@
+[
+  {
+    "arguments": [
+      "/usr/sbin/g++",
+      "-std=c++14",
+      "-m64",
+      "-DLIB_NAME=libmyincompressibleMomentumTransportModels.so",
+      "-Dlinux64",
+      "-DWM_ARCH_OPTION=64",
+      "-DWM_DP",
+      "-DWM_LABEL_SIZE=32",
+      "-Wall",
+      "-Wextra",
+      "-Wold-style-cast",
+      "-Wnon-virtual-dtor",
+      "-Wno-unused-parameter",
+      "-Wno-invalid-offsetof",
+      "-Wno-attributes",
+      "-O3",
+      "-DNoRepository",
+      "-ftemplate-depth-256",
+      "-I/opt/OpenFOAM/OpenFOAM-13/src/MomentumTransportModels/momentumTransportModels/lnInclude",
+      "-I/opt/OpenFOAM/OpenFOAM-13/src/MomentumTransportModels/incompressible/lnInclude",
+      "-I/opt/OpenFOAM/OpenFOAM-13/src/physicalProperties/lnInclude",
+      "-I/opt/OpenFOAM/OpenFOAM-13/src/finiteVolume/lnInclude",
+      "-I/opt/OpenFOAM/OpenFOAM-13/src/meshTools/lnInclude",
+      "-IlnInclude",
+      "-I.",
+      "-I/opt/OpenFOAM/OpenFOAM-13/src/OpenFOAM/lnInclude",
+      "-I/opt/OpenFOAM/OpenFOAM-13/src/OSspecific/POSIX/lnInclude",
+      "-fPIC",
+      "-c",
+      "-o",
+      "Make/linux64GccDPInt32Opt/incompressibleMomentumTransportModels.o",
+      "incompressibleMomentumTransportModels.C"
+    ],
+    "directory": "/home/user/OpenFOAM/user-13/kEpsilonCSL",
+    "file": "/home/user/OpenFOAM/user-13/kEpsilonCSL/incompressibleMomentumTransportModels.C",
+    "output": "/home/user/OpenFOAM/user-13/kEpsilonCSL/Make/linux64GccDPInt32Opt/incompressibleMomentumTransportModels.o"
+  }
+]
