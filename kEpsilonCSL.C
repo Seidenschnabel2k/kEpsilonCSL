@@ -134,7 +134,7 @@ void kEpsilonCSL<BasicMomentumTransportModel>::correct() {
   tmp<volTensorField> tgradU = fvc::grad(U);
   volScalarField::Internal S2(
       // magSqr(symm(tgradU()))
-      sqrt(2.0 * magSqr(dev(symm(tgradU().v()))))
+      sqrt(2.0) * mag(symm(tgradU().v()))
       // magSqr(dev(twoSymm(tgradU().v())))
   );
   // volScalarField::Internal Graw
