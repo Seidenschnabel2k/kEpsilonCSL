@@ -23,10 +23,12 @@ License
 
 \*---------------------------------------------------------------------------*/
 
+#include "IOobject.H"
 #include "bound.H"
 #include "fvConstraints.H"
 #include "fvModels.H"
 #include "kEpsilonCSL.H"
+#include "volFieldsFwd.H"
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
@@ -150,6 +152,14 @@ void kEpsilonCSL<BasicMomentumTransportModel>::correct() {
       this->GName(), min((nut() * dev(twoSymm(tgradU().v())) && tgradU().v()),
                          (k_ * S2 * Ccs_)));
 
+  if (this->runTime_.writeTime()) {
+    volScalarField::Internal limiterActive(
+        IOobject("limiterActive", this->runTime_.name(), this->mesh_,
+                 IOobject::NO_READ, IOobject::NO_WRITE),
+        (nut() * dev(twoSymm(tgradU().v())) && tgradU().v()) /
+            (k_ * S2 * Ccs_));
+    limiterActive.write();
+  }
   // Info<< "G: " << G << endl;
   // Info<< "Gk: " << Gk << endl;
   tgradU.clear();
